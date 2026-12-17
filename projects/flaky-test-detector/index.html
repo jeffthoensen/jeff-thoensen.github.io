@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>flaky-test-detector · Jeff Thoensen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="flaky-test-detector is a Python tool by Jeff Thoensen that runs a pytest suite repeatedly and sorts each test into stable, flaky, or consistently failing.">
+  <link rel="canonical" href="https://jeffthoensen.com/projects/flaky-test-detector/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="flaky-test-detector · Jeff Thoensen">
+  <meta property="og:description" content="flaky-test-detector is a Python tool by Jeff Thoensen that runs a pytest suite repeatedly and sorts each test into stable, flaky, or consistently failing.">
+  <meta property="og:url" content="https://jeffthoensen.com/projects/flaky-test-detector/">
+  <meta property="og:site_name" content="Jeff Thoensen">
+  <meta property="og:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="flaky-test-detector · Jeff Thoensen">
+  <meta name="twitter:description" content="flaky-test-detector is a Python tool by Jeff Thoensen that runs a pytest suite repeatedly and sorts each test into stable, flaky, or consistently failing.">
+  <meta name="twitter:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #0f1215; --text: #e7e5df; --text-dim: #8a8f94; --accent: #3e8e7e; --border: #23282c; }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; }
+    .back:hover { color: var(--text); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    p { margin: 0 0 1.1rem; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; color: var(--text); }
+    pre { background: #151a1e; border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 1.25rem; }
+    pre code { font-size: 0.85rem; }
+    ul.links { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    ul.links li { border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+    ul.links a.t { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; text-decoration: none; color: var(--text); }
+    ul.links a.t:hover { color: var(--accent); }
+    ul.links .d { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.95rem; }
+    footer strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.6rem; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jeffthoensen.com/#jeff",
+      "name": "Jeff Thoensen",
+      "url": "https://jeffthoensen.com/",
+      "image": "https://jeffthoensen.com/jeff-thoensen.jpg",
+      "jobTitle": "Senior QA Engineer",
+      "sameAs": [
+        "https://bsky.app/profile/jeffthoensen.bsky.social",
+        "https://www.youtube.com/@Jeff-Thoensen",
+        "https://www.linkedin.com/in/jeffthoensen/",
+        "https://github.com/jeffthoensen",
+        "https://dev.to/jeffthoensen",
+        "https://jeff-thoensen.medium.com",
+        "https://jeffthoensen.substack.com",
+        "https://hashnode.com/@jeffthoensen",
+        "https://x.com/jeffthoensen",
+        "https://www.kaggle.com/jeffthoensen",
+        "https://wellfound.com/u/jeff-thoensen",
+        "https://peerlist.io/jeffthoensen",
+        "https://www.crunchbase.com/person/jeff-thoensen-02b2",
+        "https://www.producthunt.com/@jeffthoensen",
+        "https://jeffthoensen.notion.site/"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "flaky-test-detector",
+      "description": "flaky-test-detector is a Python tool by Jeff Thoensen that runs a pytest suite repeatedly and sorts each test into stable, flaky, or consistently failing.",
+      "codeRepository": "https://github.com/jeffthoensen/flaky-test-detector",
+      "programmingLanguage": "Python",
+      "author": {
+        "@id": "https://jeffthoensen.com/#jeff"
+      },
+      "url": "https://jeffthoensen.com/projects/flaky-test-detector/",
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jeffthoensen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jeffthoensen.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "flaky-test-detector",
+          "item": "https://jeffthoensen.com/projects/flaky-test-detector/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="/projects/" class="back">← Projects</a>
+  <p class="eyebrow">Project · Python</p>
+  <h1>flaky-test-detector</h1>
+  <p>flaky-test-detector is a small Python command-line tool I wrote that runs a pytest suite a set number of times and reports which tests are stable, which are flaky, and which fail every time.</p>
+
+  <h2>What it does</h2>
+  <p>A single CI run reports pass or fail for each test. This tool runs the suite N times, 10 by default, through pytest with the pytest-json-report plugin, records the outcome of every test on every run, and then counts. A test that passed every run is stable. A test that failed every run is consistently failing, which means a broken test or a bug, and it gets its own section in the output. A test that passed some runs and failed others is flaky, and the output shows how many runs passed and how many failed.</p>
+
+  <h2>Usage</h2>
+<pre><code>pip install -r requirements.txt
+playwright install chromium
+
+python flaky_detector.py --runs 20 path/to/tests/</code></pre>
+  <p>Anything after the flags is passed to pytest, so a file, a directory, or the usual pytest filters all work. The script exits with status 1 when it finds a flaky or consistently failing test, so it can run as a CI step.</p>
+
+  <h2>The demo</h2>
+  <p>The <code>demo</code> folder holds a small HTML page with a button. Clicking it reveals an element after a random delay between 0 and 100 milliseconds. Two Playwright tests run against that page. <code>test_reveal_waits_properly</code> waits for the element and passes every run. <code>test_reveal_with_a_race_condition</code> clicks the button, waits a fixed 50 milliseconds, and then checks, which passes when the random delay happens to be under 50 milliseconds and fails when it isn't. Running the demo 15 times produced this output:</p>
+<pre><code>FLAKY (1):
+  demo/test_flaky_demo.py::test_reveal_with_a_race_condition[chromium]: passed 10/15 (5 failures)
+
+STABLE (1): passed all 15 runs</code></pre>
+  <p>I wrote about the reasoning behind the three categories in <a href="/blog/flaky-isnt-a-diagnosis/">Flaky Isn't a Diagnosis</a>.</p>
+
+  <h2>How it is built</h2>
+  <p>The code has three functions. <code>run_once</code> runs pytest and reads the JSON report, <code>aggregate</code> collects the outcomes for each test across all the runs, and <code>classify</code> sorts the tests into the three groups. The unit tests cover <code>aggregate</code> and <code>classify</code> with plain dictionaries, so they run without starting pytest or a browser. There are five of them: one for aggregation, one each for stable, consistently failing, and flaky tests, and one with all three kinds mixed together.</p>
+  <h2>Related</h2>
+  <ul class="links">
+    <li><a class="t" href="/blog/flaky-isnt-a-diagnosis/">Flaky Isn't a Diagnosis</a><span class="d">A test that fails once and a test that fails constantly look identical from a single CI run. Only one of them is actually flaky.</span></li>
+    <li><a class="t" href="/blog/when-the-fix-isnt-the-fix/">When the Fix Works But Isn't the Fix</a><span class="d">I added retry logic to a flaky Playwright suite and the tests went green. I thought I had fixed it. I hadn't.</span></li>
+    <li><a class="t" href="/blog/test-that-only-failed-in-ci/">The Test That Only Failed in CI, Never Locally</a><span class="d">Same code, same test. The only thing different was the timezone the two machines were running in.</span></li>
+  </ul>
+  <p>Topics: <a href="/topics/flaky-tests/">Flaky tests</a> · <a href="/topics/playwright/">Playwright</a>. The code is on <a href="https://github.com/jeffthoensen/flaky-test-detector" target="_blank" rel="noopener">GitHub</a>.</p>
+  <footer>
+    <strong>More from Jeff Thoensen</strong>
+    <a href="/projects/">Projects</a> ·
+    <a href="/topics/">Topics</a> ·
+    <a href="/tools/">Tools</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="https://github.com/jeffthoensen">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/jeffthoensen/">Jeff Thoensen</a>
+  </footer>
+</body>
+</html>

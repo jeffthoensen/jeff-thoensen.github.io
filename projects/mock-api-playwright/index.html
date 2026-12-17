@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>mock-api-playwright · Jeff Thoensen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="mock-api-playwright is a JavaScript project by Jeff Thoensen that uses Playwright's request API to test a Postman mock server.">
+  <link rel="canonical" href="https://jeffthoensen.com/projects/mock-api-playwright/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="mock-api-playwright · Jeff Thoensen">
+  <meta property="og:description" content="mock-api-playwright is a JavaScript project by Jeff Thoensen that uses Playwright's request API to test a Postman mock server.">
+  <meta property="og:url" content="https://jeffthoensen.com/projects/mock-api-playwright/">
+  <meta property="og:site_name" content="Jeff Thoensen">
+  <meta property="og:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mock-api-playwright · Jeff Thoensen">
+  <meta name="twitter:description" content="mock-api-playwright is a JavaScript project by Jeff Thoensen that uses Playwright's request API to test a Postman mock server.">
+  <meta name="twitter:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #0f1215; --text: #e7e5df; --text-dim: #8a8f94; --accent: #3e8e7e; --border: #23282c; }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; }
+    .back:hover { color: var(--text); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    p { margin: 0 0 1.1rem; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; color: var(--text); }
+    pre { background: #151a1e; border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 1.25rem; }
+    pre code { font-size: 0.85rem; }
+    ul.links { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    ul.links li { border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+    ul.links a.t { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; text-decoration: none; color: var(--text); }
+    ul.links a.t:hover { color: var(--accent); }
+    ul.links .d { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.95rem; }
+    footer strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.6rem; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jeffthoensen.com/#jeff",
+      "name": "Jeff Thoensen",
+      "url": "https://jeffthoensen.com/",
+      "image": "https://jeffthoensen.com/jeff-thoensen.jpg",
+      "jobTitle": "Senior QA Engineer",
+      "sameAs": [
+        "https://bsky.app/profile/jeffthoensen.bsky.social",
+        "https://www.youtube.com/@Jeff-Thoensen",
+        "https://www.linkedin.com/in/jeffthoensen/",
+        "https://github.com/jeffthoensen",
+        "https://dev.to/jeffthoensen",
+        "https://jeff-thoensen.medium.com",
+        "https://jeffthoensen.substack.com",
+        "https://hashnode.com/@jeffthoensen",
+        "https://x.com/jeffthoensen",
+        "https://www.kaggle.com/jeffthoensen",
+        "https://wellfound.com/u/jeff-thoensen",
+        "https://peerlist.io/jeffthoensen",
+        "https://www.crunchbase.com/person/jeff-thoensen-02b2",
+        "https://www.producthunt.com/@jeffthoensen",
+        "https://jeffthoensen.notion.site/"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "mock-api-playwright",
+      "description": "mock-api-playwright is a JavaScript project by Jeff Thoensen that uses Playwright's request API to test a Postman mock server.",
+      "codeRepository": "https://github.com/jeffthoensen/mock-api-playwright",
+      "programmingLanguage": "JavaScript",
+      "author": {
+        "@id": "https://jeffthoensen.com/#jeff"
+      },
+      "url": "https://jeffthoensen.com/projects/mock-api-playwright/",
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jeffthoensen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jeffthoensen.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mock-api-playwright",
+          "item": "https://jeffthoensen.com/projects/mock-api-playwright/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="/projects/" class="back">← Projects</a>
+  <p class="eyebrow">Project · JavaScript</p>
+  <h1>mock-api-playwright</h1>
+  <p>mock-api-playwright is a small JavaScript project that uses Playwright's request API to test a Postman mock server. It has one test file and no browser.</p>
+
+  <h2>What the test does</h2>
+  <p>The test sends a POST to <code>/users</code> with a name and an email and checks that the response status is 201 and that the body matches what was sent. It then sends a GET to <code>/users</code> and compares the names in the response to the static list the mock server returns, which holds John Doe and Jane Smith.</p>
+
+  <h2>Configuration</h2>
+  <p>The mock server's base URL and API key come from environment variables, so neither value is stored in the repository. The Playwright config reads the base URL, and the test adds the key as an <code>x-api-key</code> header on each request.</p>
+
+  <h2>Why the GET assertion looks the way it does</h2>
+  <p>A mock server returns the same sample response every time, so the user created by the POST never shows up in the list the GET returns. A check that expected the new user in that list would fail on every run. The test asserts against the sample data instead and says so in a comment.</p>
+
+  <p>The distance between a mock's sample data and the API it stands in for is the subject of <a href="/blog/when-the-mock-is-right-and-the-api-isnt/">When the Mock Is Right and the API Isn't Anymore</a>.</p>
+  <h2>Related</h2>
+  <ul class="links">
+    <li><a class="t" href="/blog/when-the-mock-is-right-and-the-api-isnt/">When the Mock Is Right and the API Isn't Anymore</a><span class="d">A mocked test suite passed every run for months. The real API's response contract had changed, and nothing caught it.</span></li>
+    <li><a class="t" href="/blog/dont-automate-everything/">Don't automate everything</a><span class="d">Breaking Playwright suites taught me to automate less and test smarter. How I keep QA stable now.</span></li>
+  </ul>
+  <p>Topics: <a href="/topics/api-mocking/">API mocking</a> · <a href="/topics/playwright/">Playwright</a>. The code is on <a href="https://github.com/jeffthoensen/mock-api-playwright" target="_blank" rel="noopener">GitHub</a>.</p>
+  <footer>
+    <strong>More from Jeff Thoensen</strong>
+    <a href="/projects/">Projects</a> ·
+    <a href="/topics/">Topics</a> ·
+    <a href="/tools/">Tools</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="https://github.com/jeffthoensen">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/jeffthoensen/">Jeff Thoensen</a>
+  </footer>
+</body>
+</html>

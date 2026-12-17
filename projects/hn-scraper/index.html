@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>hn-scraper · Jeff Thoensen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="hn-scraper is a Python script by Jeff Thoensen that fetches the Hacker News front page, with pytest tests that mock the network call and a GitHub Actions workflow.">
+  <link rel="canonical" href="https://jeffthoensen.com/projects/hn-scraper/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="hn-scraper · Jeff Thoensen">
+  <meta property="og:description" content="hn-scraper is a Python script by Jeff Thoensen that fetches the Hacker News front page, with pytest tests that mock the network call and a GitHub Actions workflow.">
+  <meta property="og:url" content="https://jeffthoensen.com/projects/hn-scraper/">
+  <meta property="og:site_name" content="Jeff Thoensen">
+  <meta property="og:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="hn-scraper · Jeff Thoensen">
+  <meta name="twitter:description" content="hn-scraper is a Python script by Jeff Thoensen that fetches the Hacker News front page, with pytest tests that mock the network call and a GitHub Actions workflow.">
+  <meta name="twitter:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #0f1215; --text: #e7e5df; --text-dim: #8a8f94; --accent: #3e8e7e; --border: #23282c; }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; }
+    .back:hover { color: var(--text); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    p { margin: 0 0 1.1rem; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; color: var(--text); }
+    pre { background: #151a1e; border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 1.25rem; }
+    pre code { font-size: 0.85rem; }
+    ul.links { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    ul.links li { border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+    ul.links a.t { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; text-decoration: none; color: var(--text); }
+    ul.links a.t:hover { color: var(--accent); }
+    ul.links .d { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.95rem; }
+    footer strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.6rem; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jeffthoensen.com/#jeff",
+      "name": "Jeff Thoensen",
+      "url": "https://jeffthoensen.com/",
+      "image": "https://jeffthoensen.com/jeff-thoensen.jpg",
+      "jobTitle": "Senior QA Engineer",
+      "sameAs": [
+        "https://bsky.app/profile/jeffthoensen.bsky.social",
+        "https://www.youtube.com/@Jeff-Thoensen",
+        "https://www.linkedin.com/in/jeffthoensen/",
+        "https://github.com/jeffthoensen",
+        "https://dev.to/jeffthoensen",
+        "https://jeff-thoensen.medium.com",
+        "https://jeffthoensen.substack.com",
+        "https://hashnode.com/@jeffthoensen",
+        "https://x.com/jeffthoensen",
+        "https://www.kaggle.com/jeffthoensen",
+        "https://wellfound.com/u/jeff-thoensen",
+        "https://peerlist.io/jeffthoensen",
+        "https://www.crunchbase.com/person/jeff-thoensen-02b2",
+        "https://www.producthunt.com/@jeffthoensen",
+        "https://jeffthoensen.notion.site/"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "hn-scraper",
+      "description": "hn-scraper is a Python script by Jeff Thoensen that fetches the Hacker News front page, with pytest tests that mock the network call and a GitHub Actions workflow.",
+      "codeRepository": "https://github.com/jeffthoensen/hn-scraper",
+      "programmingLanguage": "Python",
+      "author": {
+        "@id": "https://jeffthoensen.com/#jeff"
+      },
+      "url": "https://jeffthoensen.com/projects/hn-scraper/",
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jeffthoensen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jeffthoensen.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "hn-scraper",
+          "item": "https://jeffthoensen.com/projects/hn-scraper/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="/projects/" class="back">← Projects</a>
+  <p class="eyebrow">Project · Python</p>
+  <h1>hn-scraper</h1>
+  <p>hn-scraper is a short Python script that fetches the Hacker News front page and returns each story's title and link. I wrote it as practice for scraping and for testing code that depends on a network call.</p>
+
+  <h2>How it works</h2>
+  <p><code>fetch_top_stories</code> requests news.ycombinator.com, raises an error on a failed response, parses the HTML with BeautifulSoup, selects the title links, and returns a list of dictionaries with a title and a URL. <code>sort_stories</code> sorts that list by title, ignoring case, in ascending or descending order. Running the script prints the first ten stories in alphabetical order.</p>
+<pre><code>python scraper.py</code></pre>
+
+  <h2>Tests</h2>
+  <p>Three pytest tests cover the code. The fetch test patches <code>requests.get</code> to return a small block of fake HTML with two stories, then checks the titles and URLs that come back, so the tests never contact the live site. The two sorting tests check ascending and descending order using titles with mixed capitalization, which confirms that case is ignored.</p>
+
+  <h2>CI</h2>
+  <p>A GitHub Actions workflow runs pytest on every push and pull request with Python 3.10.</p>
+  <h2>Related</h2>
+  <ul class="links">
+    <li><a class="t" href="/blog/when-the-mock-is-right-and-the-api-isnt/">When the Mock Is Right and the API Isn't Anymore</a><span class="d">A mocked test suite passed every run for months. The real API's response contract had changed, and nothing caught it.</span></li>
+    <li><a class="t" href="/blog/test-that-only-failed-in-ci/">The Test That Only Failed in CI, Never Locally</a><span class="d">Same code, same test. The only thing different was the timezone the two machines were running in.</span></li>
+  </ul>
+  <p>Topics: <a href="/topics/api-mocking/">API mocking</a> · <a href="/topics/ci/">Tests in CI</a>. The code is on <a href="https://github.com/jeffthoensen/hn-scraper" target="_blank" rel="noopener">GitHub</a>.</p>
+  <footer>
+    <strong>More from Jeff Thoensen</strong>
+    <a href="/projects/">Projects</a> ·
+    <a href="/topics/">Topics</a> ·
+    <a href="/tools/">Tools</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="https://github.com/jeffthoensen">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/jeffthoensen/">Jeff Thoensen</a>
+  </footer>
+</body>
+</html>

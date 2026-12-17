@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Testing tools · Jeff Thoensen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Testing tools Jeff Thoensen uses in his projects and posts: Playwright, pytest, GitHub Actions, Postman mock servers, ExUnit, and more.">
+  <link rel="canonical" href="https://jeffthoensen.com/tools/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Testing tools · Jeff Thoensen">
+  <meta property="og:description" content="Testing tools Jeff Thoensen uses in his projects and posts: Playwright, pytest, GitHub Actions, Postman mock servers, ExUnit, and more.">
+  <meta property="og:url" content="https://jeffthoensen.com/tools/">
+  <meta property="og:site_name" content="Jeff Thoensen">
+  <meta property="og:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testing tools · Jeff Thoensen">
+  <meta name="twitter:description" content="Testing tools Jeff Thoensen uses in his projects and posts: Playwright, pytest, GitHub Actions, Postman mock servers, ExUnit, and more.">
+  <meta name="twitter:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #0f1215; --text: #e7e5df; --text-dim: #8a8f94; --accent: #3e8e7e; --border: #23282c; }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; }
+    .back:hover { color: var(--text); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    p { margin: 0 0 1.1rem; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; color: var(--text); }
+    pre { background: #151a1e; border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 1.25rem; }
+    pre code { font-size: 0.85rem; }
+    ul.links { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    ul.links li { border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+    ul.links a.t { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; text-decoration: none; color: var(--text); }
+    ul.links a.t:hover { color: var(--accent); }
+    ul.links .d { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.95rem; }
+    footer strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.6rem; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jeffthoensen.com/#jeff",
+      "name": "Jeff Thoensen",
+      "url": "https://jeffthoensen.com/",
+      "image": "https://jeffthoensen.com/jeff-thoensen.jpg",
+      "jobTitle": "Senior QA Engineer",
+      "sameAs": [
+        "https://bsky.app/profile/jeffthoensen.bsky.social",
+        "https://www.youtube.com/@Jeff-Thoensen",
+        "https://www.linkedin.com/in/jeffthoensen/",
+        "https://github.com/jeffthoensen",
+        "https://dev.to/jeffthoensen",
+        "https://jeff-thoensen.medium.com",
+        "https://jeffthoensen.substack.com",
+        "https://hashnode.com/@jeffthoensen",
+        "https://x.com/jeffthoensen",
+        "https://www.kaggle.com/jeffthoensen",
+        "https://wellfound.com/u/jeff-thoensen",
+        "https://peerlist.io/jeffthoensen",
+        "https://www.crunchbase.com/person/jeff-thoensen-02b2",
+        "https://www.producthunt.com/@jeffthoensen",
+        "https://jeffthoensen.notion.site/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Testing tools · Jeff Thoensen",
+      "url": "https://jeffthoensen.com/tools/",
+      "description": "Testing tools Jeff Thoensen uses in his projects and posts, with links to where each one appears.",
+      "author": {
+        "@id": "https://jeffthoensen.com/#jeff"
+      },
+      "dateModified": "2026-12-16"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="/" class="back">← Home</a>
+  <p class="eyebrow">Tools</p>
+  <h1>Testing tools</h1>
+  <p>The tools below are the ones in my projects and posts, with a link to where each one is used.</p>
+
+  <h2>Playwright</h2>
+  <p>Browser and API testing in JavaScript, and in Python through pytest-playwright. It is in <a href="/projects/playwright-practice/">playwright-practice</a>, <a href="/projects/mock-api-playwright/">mock-api-playwright</a>, and the demo for <a href="/projects/flaky-test-detector/">flaky-test-detector</a>. More on the <a href="/topics/playwright/">Playwright topic page</a>.</p>
+
+  <h2>pytest</h2>
+  <p>The test runner for my Python projects: <a href="/projects/mlb-player-lookup/">mlb-player-lookup</a>, <a href="/projects/hn-scraper/">hn-scraper</a>, and flaky-test-detector, which runs pytest itself and reads its JSON report.</p>
+
+  <h2>GitHub Actions</h2>
+  <p>Runs the tests on every push for <a href="/projects/hn-scraper/">hn-scraper</a>, <a href="/projects/phoenix-ci-demo/">phoenix_ci_demo</a>, and playwright-practice. See <a href="/topics/ci/">Tests in CI</a>.</p>
+
+  <h2>Postman mock servers</h2>
+  <p>The target in mock-api-playwright. See <a href="/topics/api-mocking/">API mocking</a> for how that compares to patching the HTTP call inside a test.</p>
+
+  <h2>ExUnit</h2>
+  <p>Elixir's built-in test framework, used in phoenix_ci_demo.</p>
+
+  <h2>requests and BeautifulSoup</h2>
+  <p>The HTTP and HTML parsing libraries in hn-scraper, and the HTTP library in mlb-player-lookup. The tests for both replace the network call with a mock.</p>
+
+  <h2>Allure</h2>
+  <p>A test reporting tool, and one of the tools listed on my <a href="/about/">About page</a>.</p>
+  <footer>
+    <strong>More from Jeff Thoensen</strong>
+    <a href="/projects/">Projects</a> ·
+    <a href="/topics/">Topics</a> ·
+    <a href="/tools/">Tools</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="https://github.com/jeffthoensen">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/jeffthoensen/">Jeff Thoensen</a>
+  </footer>
+</body>
+</html>

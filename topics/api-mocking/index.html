@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>API mocking · Jeff Thoensen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Posts and projects by Jeff Thoensen on mocking APIs in tests: a Postman mock server, mocked HTTP calls in pytest, and what happens when the mock drifts from the API it replaces.">
+  <link rel="canonical" href="https://jeffthoensen.com/topics/api-mocking/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="API mocking · Jeff Thoensen">
+  <meta property="og:description" content="Posts and projects by Jeff Thoensen on mocking APIs in tests: a Postman mock server, mocked HTTP calls in pytest, and what happens when the mock drifts from the API it replaces.">
+  <meta property="og:url" content="https://jeffthoensen.com/topics/api-mocking/">
+  <meta property="og:site_name" content="Jeff Thoensen">
+  <meta property="og:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API mocking · Jeff Thoensen">
+  <meta name="twitter:description" content="Posts and projects by Jeff Thoensen on mocking APIs in tests: a Postman mock server, mocked HTTP calls in pytest, and what happens when the mock drifts from the API it replaces.">
+  <meta name="twitter:image" content="https://jeffthoensen.com/og-testing.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg: #0f1215; --text: #e7e5df; --text-dim: #8a8f94; --accent: #3e8e7e; --border: #23282c; }
+    * { box-sizing: border-box; }
+    body { max-width: 680px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; }
+    .back:hover { color: var(--text); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 2.25rem 0 0.6rem; }
+    .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem; }
+    p { margin: 0 0 1.1rem; }
+    code { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; color: var(--text); }
+    pre { background: #151a1e; border: 1px solid var(--border); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 1.25rem; }
+    pre code { font-size: 0.85rem; }
+    ul.links { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    ul.links li { border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+    ul.links a.t { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; text-decoration: none; color: var(--text); }
+    ul.links a.t:hover { color: var(--accent); }
+    ul.links .d { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.95rem; }
+    footer strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.6rem; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jeffthoensen.com/#jeff",
+      "name": "Jeff Thoensen",
+      "url": "https://jeffthoensen.com/",
+      "image": "https://jeffthoensen.com/jeff-thoensen.jpg",
+      "jobTitle": "Senior QA Engineer",
+      "sameAs": [
+        "https://bsky.app/profile/jeffthoensen.bsky.social",
+        "https://www.youtube.com/@Jeff-Thoensen",
+        "https://www.linkedin.com/in/jeffthoensen/",
+        "https://github.com/jeffthoensen",
+        "https://dev.to/jeffthoensen",
+        "https://jeff-thoensen.medium.com",
+        "https://jeffthoensen.substack.com",
+        "https://hashnode.com/@jeffthoensen",
+        "https://x.com/jeffthoensen",
+        "https://www.kaggle.com/jeffthoensen",
+        "https://wellfound.com/u/jeff-thoensen",
+        "https://peerlist.io/jeffthoensen",
+        "https://www.crunchbase.com/person/jeff-thoensen-02b2",
+        "https://www.producthunt.com/@jeffthoensen",
+        "https://jeffthoensen.notion.site/"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "API mocking · Jeff Thoensen",
+      "description": "Posts and projects by Jeff Thoensen on mocking APIs in tests: a Postman mock server, mocked HTTP calls in pytest, and what happens when the mock drifts from the API it replaces.",
+      "url": "https://jeffthoensen.com/topics/api-mocking/",
+      "author": {
+        "@id": "https://jeffthoensen.com/#jeff"
+      },
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jeffthoensen.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Topics",
+          "item": "https://jeffthoensen.com/topics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "API mocking",
+          "item": "https://jeffthoensen.com/topics/api-mocking/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="/topics/" class="back">← Topics</a>
+  <p class="eyebrow">Topic</p>
+  <h1>API mocking</h1>
+  <p>Several of my projects replace a network call with a mock so the tests can run anywhere. mlb-player-lookup and hn-scraper patch the HTTP request inside pytest, and mock-api-playwright tests against a Postman mock server. One post covers a mocked suite that kept passing after the API it stood in for changed.</p>
+  <h2>Posts</h2>
+  <ul class="links">
+    <li><a class="t" href="/blog/when-the-mock-is-right-and-the-api-isnt/">When the Mock Is Right and the API Isn't Anymore</a><span class="d">A mocked test suite passed every run for months. The real API's response contract had changed, and nothing caught it.</span></li>
+    <li><a class="t" href="/blog/none-is-not-an-error/">None Is Not an Error</a><span class="d">search_player_id used to print a message and return None. Testing that meant checking two different things instead of one.</span></li>
+  </ul>
+  <h2>Projects</h2>
+  <ul class="links">
+    <li><a class="t" href="/projects/mock-api-playwright/">mock-api-playwright</a><span class="d">JavaScript. A Playwright test that exercises a Postman mock server.</span></li>
+    <li><a class="t" href="/projects/mlb-player-lookup/">mlb-player-lookup</a><span class="d">Python. A command-line tool that looks up an MLB player's season stats by name.</span></li>
+    <li><a class="t" href="/projects/hn-scraper/">hn-scraper</a><span class="d">Python. A script that fetches the Hacker News front page, with mocked pytest tests.</span></li>
+  </ul>
+  <footer>
+    <strong>More from Jeff Thoensen</strong>
+    <a href="/projects/">Projects</a> ·
+    <a href="/topics/">Topics</a> ·
+    <a href="/tools/">Tools</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="https://github.com/jeffthoensen">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/jeffthoensen/">Jeff Thoensen</a>
+  </footer>
+</body>
+</html>
